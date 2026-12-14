@@ -1,3 +1,4 @@
+
 name: Build StayDesk APK
 
 on:
@@ -19,15 +20,14 @@ jobs:
         with:
           node-version: 20
 
-      -       - name: Setup Java
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
 
       - name: Extract StayDesk Project
-        run: |
-          unzip -o StayDesk-Mobile-Source.zip -d .
+        run: unzip -o StayDesk-Mobile-Source.zip -d .
 
       - name: Install Dependencies
         run: npm install
